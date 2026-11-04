@@ -46,4 +46,6 @@
 
 ## 版權
 
-[MIT](/LICENSE).
+Copyright © 2023-2026 Chambers Yeh. All rights reserved.
+
+本專案原始碼未開放授權，未經同意請勿重製、修改或散布。
