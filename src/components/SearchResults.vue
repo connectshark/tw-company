@@ -8,8 +8,22 @@
       </span>
     </h1>
 
-    <div v-if="loading" class="py-20 text-center text-gray-400">
-      <i class="bx bx-loader-alt bx-spin text-3xl"></i>
+    <div v-if="loading" role="status" class="grid gap-4">
+      <span class="sr-only">讀取中…</span>
+      <div
+        v-for="n in 3"
+        :key="n"
+        aria-hidden="true"
+        class="rounded-2xl border border-white/60 bg-white/70 p-5 shadow-sm motion-safe:animate-pulse"
+      >
+        <div class="h-6 w-1/2 rounded-full bg-gray-200"></div>
+        <div class="mt-2 h-4 w-32 rounded-full bg-gray-200"></div>
+        <div class="mt-4 grid gap-2 sm:grid-cols-2">
+          <div class="h-4 w-3/4 rounded-full bg-gray-200"></div>
+          <div class="h-4 w-2/3 rounded-full bg-gray-200"></div>
+          <div class="h-4 w-full rounded-full bg-gray-200 sm:col-span-2"></div>
+        </div>
+      </div>
     </div>
 
     <p v-else-if="error" class="py-20 text-center text-red-500">讀取失敗：{{ error.message }}</p>
@@ -18,7 +32,13 @@
 
     <template v-else>
       <div class="grid gap-4">
-        <CompanyCard v-for="company in list" :key="company['統一編號']" :company="company" />
+        <CompanyCard
+          v-for="(company, i) in list"
+          :key="company['統一編號']"
+          :company="company"
+          class="motion-safe:animate-enter"
+          :style="{ '--enter-delay': `${i * 40}ms` }"
+        />
       </div>
       <Pagination :page="page" :total="totalPages" />
     </template>

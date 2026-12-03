@@ -32,10 +32,25 @@ const FOOTER_PAGES = [
 ]
 
 const brands = ref([])
+// 只接受 https 連結，避免試算表內容被改成 javascript: 等網址
+const isSafeUrl = (url) => {
+  try {
+    return new URL(url).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
 const getBrands = async () => {
-  const response = await fetch('https://opensheet.elk.sh/1ugNqY_23nVDGBme01MQvLCAEJ26pgB0-55XGDu4crA4/brands')
-  const data = await response.json()
-  brands.value = data
+  try {
+    const response = await fetch('https://opensheet.elk.sh/1ugNqY_23nVDGBme01MQvLCAEJ26pgB0-55XGDu4crA4/brands')
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const data = await response.json()
+    brands.value = Array.isArray(data) ? data.filter((brand) => brand?.name && isSafeUrl(brand.url)) : []
+  } catch (e) {
+    // 頁尾連結非必要內容，讀取失敗就不顯示
+    console.warn('品牌清單讀取失敗', e)
+  }
 }
 getBrands()
 </script>
@@ -44,19 +59,19 @@ getBrands()
   <header class="sticky top-0 border-b border-primary/20 z-10 backdrop-blur-md">
     <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3">
       <router-link to="/" class="flex shrink-0 items-center gap-2 font-bold">
-        <i class="bx bx-buildings text-2xl text-primary"></i>
-        <span class="hidden sm:inline font-title">{{ siteName }}</span>
+        <i aria-hidden="true" class="bx bx-buildings text-2xl text-primary"></i>
+        <span class="sr-only sm:not-sr-only font-title">{{ siteName }}</span>
       </router-link>
       <SearchBar v-if="!isHome" compact />
     </div>
   </header>
-  <main class="mx-auto max-w-4xl px-4 py-8">
+  <main id="main" tabindex="-1" class="mx-auto max-w-4xl px-4 py-8 outline-none">
     <router-view />
   </main>
   <footer class="py-10 text-sm text-primary/80 border-t border-primary/20">
     <div class="flex md:justify-center mb-10 w-5/6 mx-auto">
       <router-link to="/" class="flex shrink-0 items-center gap-2 font-bold">
-        <i class="bx bx-buildings text-2xl text-primary"></i>
+        <i aria-hidden="true" class="bx bx-buildings text-2xl text-primary"></i>
         <span class="font-title">{{ siteName }}</span>
       </router-link>
     </div>
@@ -70,13 +85,13 @@ getBrands()
       </ul>
       <ul>
         <li class="not-last:mb-4" v-for="brand in brands" :key="brand.id">
-          <a class="hover:underline" :href="brand.url" target="_blank" rel="noopener noreferrer">{{ brand.name }}<i class="bx bx-arrow-up-right" /></a>
+          <a class="hover:underline" :href="brand.url" target="_blank" rel="noopener noreferrer">{{ brand.name }}<i aria-hidden="true" class="bx bx-arrow-up-right" /></a>
         </li>
       </ul>
     </div>
     <div class="text-center text-primary/80 border-t border-primary/20 pt-10">
-      <p class="mb-4">Copyright <i class="bx bx-copyright" /> <router-link class="underline" to="/">{{ siteName }}</router-link> 2026版權所有</p>
-      <p>資料來源：<a class="underline" href="https://company.g0v.ronny.tw" target="_blank" rel="noopener">g0v 台灣公司資料<i class="bx bx-arrow-up-right" /></a>
+      <p class="mb-4">Copyright <i aria-hidden="true" class="bx bx-copyright" /> <router-link class="underline" to="/">{{ siteName }}</router-link> 2026版權所有</p>
+      <p>資料來源：<a class="underline" href="https://company.g0v.ronny.tw" target="_blank" rel="noopener">g0v 台灣公司資料<i aria-hidden="true" class="bx bx-arrow-up-right" /></a>
       </p>
     </div>
     

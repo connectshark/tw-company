@@ -33,7 +33,7 @@ const submit = () => {
 
 <template>
   <form
-    class="flex w-full items-center gap-2 rounded-full border border-white/60 bg-white/70 shadow-sm backdrop-blur-md focus-within:ring-2 focus-within:ring-primary/50"
+    class="flex w-full items-center gap-2 rounded-full border [view-transition-name:search-bar] border-white/60 bg-white/70 shadow-sm backdrop-blur-md focus-within:ring-2 focus-within:ring-primary/50"
     :class="compact ? 'max-w-md px-3 py-1.5' : 'max-w-xl px-5 py-3'"
     @submit.prevent="submit"
   >
@@ -49,7 +49,7 @@ const submit = () => {
     <input
       v-model="keyword"
       type="search"
-      class="w-full min-w-0 bg-transparent outline-none placeholder:text-gray-400"
+      class="w-full min-w-0 bg-transparent outline-none placeholder:text-gray-500"
       :class="compact ? 'text-sm' : 'text-lg'"
       :placeholder="placeholder"
     />

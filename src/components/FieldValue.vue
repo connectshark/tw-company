@@ -42,7 +42,7 @@ const tableKeys = computed(() =>
 <template>
   <router-link v-if="link" :to="link.to" class="text-primary hover:underline">{{ link.text }}</router-link>
 
-  <span v-else-if="kind === 'empty'" class="text-gray-400">—</span>
+  <span v-else-if="kind === 'empty'" class="text-gray-500">—</span>
 
   <span v-else-if="kind === 'date'" class="tabular-nums">{{ formatDate(value) }}</span>
 

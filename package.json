@@ -1,11 +1,12 @@
 {
   "name": "tw-company",
   "type": "module",
+  "private": true,
   "repository": {
     "type": "git",
     "url": "https://github.com/connectshark/tw-company"
   },
-  "license": "MIT",
+  "license": "UNLICENSED",
   "version": "0.1.0",
   "scripts": {
     "dev": "vite",

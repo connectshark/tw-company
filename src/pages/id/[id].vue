@@ -1,6 +1,7 @@
 <template>
-  <div v-if="loading" class="py-20 text-center text-gray-400">
-    <i class="bx bx-loader-alt bx-spin text-3xl"></i>
+  <div v-if="loading" role="status" class="py-20 text-center text-gray-500">
+    <i aria-hidden="true" class="bx bx-loader-alt bx-spin text-3xl"></i>
+    <span class="sr-only">讀取中…</span>
   </div>
 
   <p v-else-if="error" class="py-20 text-center text-red-500">讀取失敗：{{ error.message }}</p>
@@ -23,8 +24,8 @@
           rel="noopener"
           class="inline-flex items-center gap-1 text-sm text-primary hover:underline"
         >
-          <i class="bx bx-history"></i>異動紀錄
-          <i class="bx bx-link-external text-xs"></i>
+          <i aria-hidden="true" class="bx bx-history"></i>異動紀錄
+          <i aria-hidden="true" class="bx bx-link-external text-xs"></i>
         </a>
       </div>
 

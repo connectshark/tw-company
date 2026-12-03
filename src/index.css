@@ -5,8 +5,50 @@
 @theme {
   --primary: #5359bf;
 
-  --font-title: "Chiron Sung HK", system-ui, Arial, Helvetica, 'Courier New', Courier, monospace;
-  --font-main: "Huninn", system-ui, Arial, Helvetica, 'Courier New', Courier, monospace;
+  /* 網頁字型載入前／失敗時，先用系統內建的繁中字型，避免落到等寬或隨機字型 */
+  --font-title: "Chiron Sung HK", "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+  --font-main: "Huninn", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
 
   --color-primary: var(--primary);
+}
+/* 進場：淡入並往上移一點；fill-mode 用 backwards，結束後不會蓋掉 hover 的 translate */
+@theme {
+  --animate-enter: enter 320ms cubic-bezier(0.2, 0, 0, 1) var(--enter-delay, 0ms) backwards;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}
+
+/* 依序出現：stagger-1、stagger-2…，每格延遲 50ms（用變數帶進 animation 簡寫，避免被簡寫重設） */
+@utility stagger-* {
+  --enter-delay: calc(--value(integer) * 50ms);
+}
+
+/* 換頁轉場（router/index.js 觸發） */
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+/* 首頁大搜尋框與頂部小搜尋框比例不同，讓快照填滿轉場框，避免溢出 */
+::view-transition-old(search-bar),
+::view-transition-new(search-bar) {
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

@@ -22,19 +22,19 @@ const base = 'inline-flex min-w-9 items-center justify-center rounded-full px-3 
 </script>
 
 <template>
-  <nav v-if="total > 1" class="flex flex-wrap items-center justify-center gap-1.5">
-    <router-link v-if="page > 1" :to="linkTo(page - 1)" :class="[base, 'bg-white/70 hover:bg-white']">
-      <i class="bx bx-chevron-left"></i>
+  <nav v-if="total > 1" aria-label="分頁" class="flex flex-wrap items-center justify-center gap-1.5">
+    <router-link v-if="page > 1" :to="linkTo(page - 1)" aria-label="上一頁" :class="[base, 'bg-white/70 hover:bg-white']">
+      <i aria-hidden="true" class="bx bx-chevron-left"></i>
     </router-link>
 
     <template v-for="(item, i) in items" :key="i">
-      <span v-if="item === '…'" class="px-1 text-gray-400">…</span>
-      <span v-else-if="item === page" :class="[base, 'bg-primary font-bold text-white']">{{ item }}</span>
-      <router-link v-else :to="linkTo(item)" :class="[base, 'bg-white/70 hover:bg-white']">{{ item }}</router-link>
+      <span v-if="item === '…'" aria-hidden="true" class="px-1 text-gray-500">…</span>
+      <span v-else-if="item === page" aria-current="page" :class="[base, 'bg-primary font-bold text-white']">{{ item }}</span>
+      <router-link v-else :to="linkTo(item)" :aria-label="`第 ${item} 頁`" :class="[base, 'bg-white/70 hover:bg-white']">{{ item }}</router-link>
     </template>
 
-    <router-link v-if="page < total" :to="linkTo(page + 1)" :class="[base, 'bg-white/70 hover:bg-white']">
-      <i class="bx bx-chevron-right"></i>
+    <router-link v-if="page < total" :to="linkTo(page + 1)" aria-label="下一頁" :class="[base, 'bg-white/70 hover:bg-white']">
+      <i aria-hidden="true" class="bx bx-chevron-right"></i>
     </router-link>
   </nav>
 </template>
